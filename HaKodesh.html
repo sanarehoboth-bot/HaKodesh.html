@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>HaKodesh — The Holy · Scripture Over the Sacred Land</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700&family=DM+Sans:wght@500;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+/* ═══════════════════════════════════════════
+   GLOBAL
+═══════════════════════════════════════════ */
+:root {
+  --gold: #C9A84C;
+  --gold-light: #E8C96A;
+  --gold-pale: #F5E8C8;
+  --parchment: #F3E6C4;
+  --parchment-dark: #D4B876;
+  --dark: #0A0704;
+  --dark2: #120D06;
+  --dark3: #1C1508;
+  --sand: #F2E8D0;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; overflow: hidden; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #060a0f;
+  color: #fff;
+}
+
+/* ── RAINBOW BAR ── */
+.rainbow-bar {
+  position: fixed; top: 0; left: 0; right: 0;
+  height: 7px; z-index: 9999;
+  background: linear-gradient(90deg,
+    #ff0000,#ff7700,#ffdd00,#00cc44,#0099ff,#6633cc,#cc00cc);
+}
+
+/* ── SCREENS ── */
+.screen {
+  position: fixed; inset: 7px 0 0 0;
+  overflow-y: auto;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.45s ease, filter 0.45s ease;
+  filter: blur(6px);
+}
+.screen.active {
+  opacity: 1; pointer-events: all; filter: blur(0);
+}
+
+/* ═══════════════════════════════════════════
+   PAY SCREEN — warm parchment luxury
+═══════════════════════════════════════════ */
+#screen-pay {
+  background: linear-gradient(160deg, #F3E6C4 0%, #E8D49A 40%, #D4B876 100%);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: flex-start;
+  padding: 40px 24px 40px;
+  min-height: 100%;
+}
+
+.pay-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 54px; font-weight: 700;
+  color: #5C3D0A;
+  text-shadow: 0 2px 12px rgba(92,61,10,0.2);
+  text-align: center; line-height: 1;
+  margin-bottom: 4px;
+  letter-spacing: 1px;
+}
+.pay-eng {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px; letter-spacing: 4px;
+  text-transform: uppercase; color: #8B6020;
+  margin-bottom: 8px; text-align: center;
+  font-weight: 600;
+}
+.pay-tagline {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic; font-size: 19px;
+  color: #7A5015; margin-bottom: 28px; text-align: center;
+}
+
+/* Toggle */
+.toggle-row {
+  display: flex; gap: 0;
+  border: 1.5px solid #B8940A;
+  border-radius: 30px; overflow: hidden;
+  margin-bottom: 24px; width: 100%; max-width: 320px;
+}
+.tog-btn {
+  flex: 1; padding: 13px 8px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px; font-weight: 600;
+  border: none; cursor: pointer;
+  transition: all 0.25s;
+  background: transparent; color: #7A5015;
+}
+.tog-btn.active {
+  background: linear-gradient(135deg, #C9A84C, #E8C96A);
+  color: #1A0A00;
+}
+
+/* Price display */
+.price-box {
+  text-align: center; margin-bottom: 22px;
+}
+.price-main {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 68px; font-weight: 700;
+  color: #4A2D00; line-height: 1;
+}
+.price-sub {
+  font-size: 14px; letter-spacing: 2px;
+  color: #8B6020; margin-top: 4px;
+  font-weight: 700;
+}
+
+/* Pay button */
+.btn-pay {
+  width: 100%; max-width: 320px;
+  padding: 18px; border-radius: 14px; border: none;
+  background: linear-gradient(135deg, #8B6014, #C9A84C, #8B6014);
+  background-size: 200%;
+  color: #fff; font-family: 'DM Sans', sans-serif;
+  font-size: 16px; font-weight: 700;
+  letter-spacing: 1px; cursor: pointer;
+  box-shadow: 0 8px 30px rgba(139,96,20,0.4);
+  transition: all 0.3s; margin-bottom: 28px;
+}
+.btn-pay:hover { background-position: right; box-shadow: 0 10px 40px rgba(139,96,20,0.55); }
+.btn-pay:active { transform: scale(0.97); }
+
+/* Owner divider */
+.owner-divider {
+  width: 100%; max-width: 320px;
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 20px;
+}
+.owner-divider span { flex: 1; height: 1px; background: rgba(139,96,20,0.25); }
+.owner-divider p { font-size: 10px; letter-spacing: 2px; color: #8B6020; white-space: nowrap; }
+
+/* PIN keypad */
+.pin-display {
+  display: flex; gap: 12px; margin-bottom: 20px; justify-content: center;
+}
+.pin-dot {
+  width: 16px; height: 16px; border-radius: 50%;
+  border: 2px solid #8B6020;
+  background: transparent;
+  transition: background 0.2s;
+}
+.pin-dot.filled { background: #8B6020; }
+
+.keypad {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 10px; width: 100%; max-width: 260px; margin-bottom: 16px;
+}
+.key-btn {
+  aspect-ratio: 1; border-radius: 50%;
+  border: 1.5px solid rgba(139,96,20,0.35);
+  background: rgba(255,255,255,0.3);
+  color: #4A2D00; font-size: 26px; font-weight: 700;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer; transition: all 0.15s;
+  display: flex; align-items: center; justify-content: center;
+  backdrop-filter: blur(4px);
+}
+.key-btn:active { background: rgba(201,168,76,0.4); transform: scale(0.93); }
+.key-wide {
+  aspect-ratio: auto; padding: 14px; border-radius: 12px;
+  font-size: 15px; letter-spacing: 1px;
+}
+
+.pay-error {
+  font-size: 12px; color: #B00; font-weight: 600;
+  min-height: 18px; text-align: center;
+}
+.pay-footer {
+  margin-top: 24px; font-size: 10px;
+  letter-spacing: 1.5px; color: #8B6020; text-align: center;
+}
+
+/* ── QR MODAL ── */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 8000;
+  background: rgba(0,0,0,0.75); backdrop-filter: blur(8px);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none; transition: opacity 0.3s;
+}
+.modal-overlay.show { opacity: 1; pointer-events: all; }
+.modal-box {
+  background: linear-gradient(160deg, #F3E6C4, #D4B876);
+  border-radius: 20px; padding: 28px 24px;
+  max-width: 320px; width: 90%; text-align: center;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+.modal-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px; font-weight: 700; color: #4A2D00;
+  margin-bottom: 6px;
+}
+.modal-sub { font-size: 11px; color: #7A5015; margin-bottom: 16px; letter-spacing: 1px; }
+.qr-wrap {
+  width: 200px; height: 200px; margin: 0 auto 16px;
+  background: #fff; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; color: #999; padding: 12px;
+  user-select: none; -webkit-user-select: none;
+  border: 3px solid var(--gold);
+  position: relative; overflow: hidden;
+}
+.qr-wrap img {
+  width: 100%; height: 100%; object-fit: contain;
+  pointer-events: none; user-select: none;
+  -webkit-user-select: none;
+}
+.qr-placeholder {
+  font-size: 11px; color: #8B6020; text-align: center; line-height: 1.5;
+}
+.btn-paid {
+  display: none; width: 100%; padding: 15px; border: none;
+  border-radius: 12px; cursor: pointer; margin-top: 14px;
+  background: linear-gradient(135deg, #1a5c38, #2a8a55);
+  color: #fff; font-size: 14px; font-weight: 700;
+  font-family: 'DM Sans', sans-serif; letter-spacing: 0.5px;
+}
+.btn-close-modal {
+  margin-top: 10px; background: transparent;
+  border: none; color: #7A5015; font-size: 12px;
+  cursor: pointer; letter-spacing: 1px; font-weight: 600;
+}
+
+/* ── PIN REVEAL MODAL ── */
+.pin-reveal-box {
+  background: linear-gradient(160deg, #0A0704, #1C1508);
+  border: 2px solid var(--gold); border-radius: 20px;
+  padding: 32px 24px; max-width: 300px; width: 90%;
+  text-align: center;
+}
+.pin-reveal-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px; color: var(--gold); margin-bottom: 8px;
+}
+.pin-reveal-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 56px; font-weight: 700; color: #fff;
+  letter-spacing: 8px; margin: 16px 0;
+  text-shadow: 0 0 30px rgba(201,168,76,0.5);
+}
+.pin-reveal-note { font-size: 11px; color: rgba(255,255,255,0.5); line-height: 1.6; }
+.btn-pin-ok {
+  margin-top: 18px; width: 100%; padding: 14px; border: none;
+  border-radius: 12px; background: var(--gold);
+  color: #000; font-weight: 700; font-size: 14px; cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+}
+
+/* ═══════════════════════════════════════════
+   APP SCREEN — dark luxury
+═══════════════════════════════════════════ */
+#screen-app {
+  background: var(--dark);
+  display: flex; flex-direction: column;
+  min-height: 100%;
+}
+
+/* App nav */
+.app-nav {
+  padding: 14px 20px 10px;
+  display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 1px solid rgba(201,168,76,0.1);
+  background: linear-gradient(to bottom, rgba(201,168,76,0.06), transparent);
+  flex-shrink: 0;
+}
+.nav-logo {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 24px; font-weight: 700; color: var(--gold);
+}
+.nav-logo span {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 9px; letter-spacing: 2px; color: rgba(201,168,76,0.5);
+  display: block; margin-top: -2px;
+}
+.nav-btns { display: flex; gap: 8px; }
+.nav-btn {
+  background: none; border: 1px solid rgba(201,168,76,0.2);
+  border-radius: 8px; color: rgba(255,255,255,0.6);
+  font-size: 11px; padding: 6px 10px; cursor: pointer;
+  font-family: 'DM Sans', sans-serif; font-weight: 600;
+  transition: all 0.2s;
+}
+.nav-btn:hover, .nav-btn.active { border-color: var(--gold); color: var(--gold); }
+
+/* Sub tabs */
+.sub-tabs {
+  display: flex; gap: 6px; padding: 10px 16px 0;
+  flex-shrink: 0;
+}
+.sub-tab {
+  flex: 1; padding: 12px 4px;
+  border-radius: 10px; border: 1px solid #2a3040;
+  background: #101820;
+  color: #d4b964; font-size: 12px; font-weight: 700;
+  cursor: pointer; text-align: center; transition: all 0.2s;
+  font-family: 'DM Sans', sans-serif; letter-spacing: 0.3px;
+}
+.sub-tab.active {
+  background: #d4b964; border-color: #d4b964; color: #000;
+}
+
+/* ── VERSE CARD ── */
+.card-wrap {
+  padding: 12px 16px; flex-shrink: 0;
+}
+#capture-area {
+  width: 100%; aspect-ratio: 9/16; max-height: 55vh;
+  background-size: cover; background-position: center;
+  background-color: #0a1015;
+  border-radius: 16px; overflow: hidden;
+  position: relative; display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 40px 30px; text-align: center;
+  transition: background-image 0.7s ease;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+}
+#capture-area::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(to bottom,
+    rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.15) 35%,
+    rgba(0,0,0,0.15) 60%, rgba(0,0,0,0.8) 100%);
+  z-index: 1;
+}
+#capture-area::after {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at center, transparent 42%, rgba(0,0,0,0.55) 100%);
+  z-index: 1;
+}
+#loc-pill {
+  position: absolute; top: 18px; left: 16px; z-index: 6;
+  font-size: 8px; letter-spacing: 2.5px; text-transform: uppercase;
+  font-weight: 700; font-family: 'DM Sans', sans-serif;
+  padding: 5px 12px; border-radius: 30px;
+  border: 1px solid rgba(201,168,76,0.4);
+  background: rgba(0,0,0,0.45); color: rgba(201,168,76,0.95);
+  backdrop-filter: blur(6px);
+}
+#heb-watermark {
+  position: absolute; top: 18px; right: 16px; z-index: 6;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px; font-weight: 700;
+  color: rgba(201,168,76,0.65);
+  text-shadow: 0 1px 8px rgba(0,0,0,0.9);
+}
+.deco-line { position: relative; z-index: 2; width: 40px; height: 1px; background: rgba(212,185,100,0.7); margin: 0 auto 22px; }
+.cross-orn { position: relative; z-index: 2; font-size: 10px; color: rgba(201,168,76,0.45); margin-bottom: 12px; letter-spacing: 5px; }
+.verse-text {
+  position: relative; z-index: 2;
+  font-family: 'Playfair Display', serif;
+  font-size: 26px; font-style: italic;
+  text-shadow: 0 2px 24px rgba(0,0,0,0.9), 0 0 60px rgba(0,0,0,0.5);
+  line-height: 1.4; margin-bottom: 20px; color: #fff;
+  letter-spacing: 0.01em;
+}
+.verse-ref {
+  position: relative; z-index: 2;
+  font-size: 10px; letter-spacing: 4.5px; text-transform: uppercase;
+  color: #d4b964; font-weight: 700;
+  text-shadow: 0 1px 10px rgba(0,0,0,0.9); margin-bottom: 10px;
+}
+.deco-line-bot { position: relative; z-index: 2; width: 40px; height: 1px; background: rgba(212,185,100,0.5); margin: 10px auto 0; }
+.brand-card {
+  position: absolute; bottom: 28px; left: 0; width: 100%;
+  text-align: center; z-index: 5;
+  font-size: 9px; letter-spacing: 2.5px; color: rgba(255,255,255,0.65);
+  font-weight: 700; font-family: 'DM Sans', sans-serif;
+  text-transform: uppercase; text-shadow: 0 1px 8px rgba(0,0,0,0.9);
+}
+#bg-loc { position: absolute; bottom: 56px; right: 14px; z-index: 6; font-size: 8px; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,0.45); font-family: 'DM Sans', sans-serif; }
+
+/* ── APP CONTROLS ── */
+.app-controls {
+  padding: 10px 16px 20px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.btn-share-big {
+  width: 100%; padding: 16px; border-radius: 14px; border: none;
+  background: linear-gradient(135deg, #c9a84c 0%, #e8c96a 50%, #b8942e 100%);
+  color: #000; font-size: 14px; font-weight: 700; cursor: pointer;
+  font-family: 'DM Sans', sans-serif; letter-spacing: 0.3px;
+  transition: all 0.2s;
+}
+.btn-share-big:active { transform: scale(0.97); opacity: 0.8; }
+.btn-row { display: flex; gap: 8px; }
+.btn-outline-app {
+  flex: 1; padding: 16px 8px; border-radius: 14px;
+  border: 1px solid #2a3040;
+  background: #0e1520;
+  color: #ccc; font-size: 14px; font-weight: 700;
+  cursor: pointer; font-family: 'DM Sans', sans-serif;
+  letter-spacing: 0.3px; transition: all 0.2s;
+}
+.btn-outline-app:active { transform: scale(0.97); opacity: 0.8; }
+.btn-surprise {
+  width: 100%; padding: 16px; border-radius: 14px; border: none;
+  background: #1a5c38; color: #fff;
+  font-size: 14px; font-weight: 700; cursor: pointer;
+  font-family: 'DM Sans', sans-serif; letter-spacing: 0.3px; transition: all 0.2s;
+}
+#app-counter { font-size: 11px; color: #3a4a5a; text-align: center; letter-spacing: 1px; }
+#app-status { font-size: 13px; color: #c9a84c; text-align: center; font-weight: bold; min-height: 20px; }
+
+/* ═══════════════════════════════════════════
+   SETTINGS SCREEN
+═══════════════════════════════════════════ */
+#screen-settings {
+  background: var(--dark);
+  padding: 20px 16px 40px;
+}
+.settings-header {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px; color: var(--gold); margin-bottom: 20px;
+}
+.settings-card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(201,168,76,0.15);
+  border-radius: 14px; padding: 18px; margin-bottom: 14px;
+}
+.settings-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 16px; color: var(--gold); margin-bottom: 10px;
+}
+.settings-card p { font-size: 12px; color: rgba(255,255,255,0.5); line-height: 1.6; margin-bottom: 10px; }
+.btn-settings {
+  width: 100%; padding: 13px; border-radius: 10px; border: 1px solid rgba(201,168,76,0.3);
+  background: rgba(201,168,76,0.08); color: var(--gold);
+  font-size: 13px; font-weight: 600; cursor: pointer;
+  font-family: 'DM Sans', sans-serif; margin-top: 6px; transition: all 0.2s;
+}
+.btn-settings:active { background: rgba(201,168,76,0.2); }
+.btn-danger {
+  border-color: rgba(255,80,80,0.3); background: rgba(255,80,80,0.06); color: #ff8080;
+}
+
+/* PIN ledger */
+.pin-ledger {
+  display: none; margin-top: 14px;
+  background: rgba(0,0,0,0.3); border-radius: 10px; padding: 14px;
+}
+.pin-ledger.show { display: block; }
+.ledger-row {
+  font-size: 11px; color: rgba(255,255,255,0.6);
+  padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+  display: flex; justify-content: space-between; gap: 8px;
+  font-family: 'DM Sans', sans-serif;
+}
+.ledger-row:last-child { border-bottom: none; }
+.ledger-pin { color: var(--gold); font-weight: 700; letter-spacing: 2px; }
+
+/* ═══════════════════════════════════════════
+   AI COACH — floating dove
+═══════════════════════════════════════════ */
+#coach-fab {
+  position: fixed; bottom: 24px; right: 20px; z-index: 7000;
+  width: 56px; height: 56px; border-radius: 50%; border: none;
+  background: linear-gradient(135deg, #C9A84C, #E8C96A);
+  font-size: 24px; cursor: pointer; display: none;
+  align-items: center; justify-content: center;
+  box-shadow: 0 8px 30px rgba(201,168,76,0.45);
+  transition: transform 0.2s;
+}
+#coach-fab:active { transform: scale(0.93); }
+#coach-fab.show { display: flex; }
+
+#coach-panel {
+  position: fixed; bottom: 88px; right: 16px; z-index: 6999;
+  width: calc(100% - 32px); max-width: 340px;
+  background: linear-gradient(160deg, #1A1208, #0F0C05);
+  border: 1px solid rgba(201,168,76,0.3);
+  border-radius: 20px; padding: 18px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.7);
+  display: none;
+}
+#coach-panel.show { display: block; }
+.coach-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 12px;
+}
+.coach-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 16px; color: var(--gold);
+}
+.coach-close { background: none; border: none; color: rgba(255,255,255,0.4); font-size: 18px; cursor: pointer; }
+.coach-msgs {
+  max-height: 200px; overflow-y: auto;
+  margin-bottom: 10px; display: flex; flex-direction: column; gap: 8px;
+}
+.coach-msgs::-webkit-scrollbar { width: 3px; }
+.coach-msgs::-webkit-scrollbar-thumb { background: rgba(201,168,76,0.3); }
+.msg-bubble {
+  padding: 10px 13px; border-radius: 12px;
+  font-size: 13px; line-height: 1.5; max-width: 90%;
+}
+.msg-user { background: rgba(201,168,76,0.12); color: rgba(255,255,255,0.85); align-self: flex-end; border-radius: 12px 12px 3px 12px; }
+.msg-coach { background: rgba(255,255,255,0.05); color: rgba(255,255,255,0.75); align-self: flex-start; border-radius: 12px 12px 12px 3px; font-style: italic; }
+.coach-input-row { display: flex; gap: 8px; }
+.coach-input {
+  flex: 1; background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(201,168,76,0.2); border-radius: 10px;
+  color: #fff; font-family: 'DM Sans', sans-serif; font-size: 13px;
+  padding: 10px 12px; outline: none;
+}
+.coach-input::placeholder { color: rgba(255,255,255,0.3); }
+.coach-send {
+  background: var(--gold); border: none; border-radius: 10px;
+  width: 40px; font-size: 16px; cursor: pointer; color: #000;
+}
+.coach-brand { font-size: 9px; color: rgba(255,255,255,0.2); text-align: center; margin-top: 8px; letter-spacing: 1.5px; }
+
+/* ── TOAST ── */
+#toast {
+  position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%);
+  background: linear-gradient(135deg, #c9a84c, #e8c96a);
+  color: #000; font-weight: 700; font-size: 13px;
+  padding: 10px 22px; border-radius: 30px;
+  opacity: 0; transition: opacity 0.3s; pointer-events: none; z-index: 9998;
+  white-space: nowrap; font-family: 'DM Sans', sans-serif;
+}
+#toast.show { opacity: 1; }
+
+/* copyright */
+.app-copy { font-size: 9px; color: rgba(255,255,255,0.15); text-align: center; padding: 8px; letter-spacing: 1.5px; }
+</style>
+</head>
+<body>
+
+<div class="rainbow-bar"></div>
+
+<!-- ════════════════════════════════════
+     PAY SCREEN
+════════════════════════════════════ -->
+<div class="screen active" id="screen-pay">
+  <div class="pay-logo">HaKodesh</div>
+  <div class="pay-eng">The Holy · Scripture Over the Sacred Land</div>
+  <div class="pay-tagline">Beautiful Bible verses from the Holy Land of Israel</div>
+
+  <div class="toggle-row">
+    <button class="tog-btn active" onclick="setToggle('global')">🌍 Global ($2.99)</button>
+    <button class="tog-btn" onclick="setToggle('local')">🇮🇳 Local (₹49)</button>
+  </div>
+
+  <div class="price-box">
+    <div class="price-main" id="price-display">$2.99</div>
+    <div class="price-sub">ONE-TIME · LIFETIME ACCESS</div>
+  </div>
+
+  <button class="btn-pay" onclick="handlePay()">✦ Pay Here</button>
+
+  <div class="owner-divider">
+    <span></span><p>OWNER ACCESS</p><span></span>
+  </div>
+
+  <div class="pin-display" id="pin-dots">
+    <div class="pin-dot" id="d0"></div>
+    <div class="pin-dot" id="d1"></div>
+    <div class="pin-dot" id="d2"></div>
+    <div class="pin-dot" id="d3"></div>
+  </div>
+
+  <div class="keypad">
+    <button class="key-btn" onclick="keyTap('1')">1</button>
+    <button class="key-btn" onclick="keyTap('2')">2</button>
+    <button class="key-btn" onclick="keyTap('3')">3</button>
+    <button class="key-btn" onclick="keyTap('4')">4</button>
+    <button class="key-btn" onclick="keyTap('5')">5</button>
+    <button class="key-btn" onclick="keyTap('6')">6</button>
+    <button class="key-btn" onclick="keyTap('7')">7</button>
+    <button class="key-btn" onclick="keyTap('8')">8</button>
+    <button class="key-btn" onclick="keyTap('9')">9</button>
+    <button class="key-btn key-wide" onclick="keyTap('clear')">✕</button>
+    <button class="key-btn" onclick="keyTap('0')">0</button>
+    <button class="key-btn key-wide" onclick="keyTap('back')">⌫</button>
+  </div>
+
+  <div class="pay-error" id="pay-error"></div>
+  <div class="pay-footer">© 2026 WJSACLH · All Rights Reserved</div>
+</div>
+
+<!-- ════════════════════════════════════
+     APP SCREEN
+════════════════════════════════════ -->
+<div class="screen" id="screen-app">
+  <div class="app-nav">
+    <div class="nav-logo">HaKodesh <span>THE HOLY · HOLY LAND SCRIPTURE</span></div>
+    <div class="nav-btns">
+      <button class="nav-btn" onclick="showSettings()">⚙</button>
+    </div>
+  </div>
+
+  <div class="sub-tabs">
+    <div class="sub-tab active" id="t-all"      onclick="setFilter('All')">✦ All</div>
+    <div class="sub-tab"       id="t-zion"      onclick="setFilter('Zion')">Zion</div>
+    <div class="sub-tab"       id="t-covenant"  onclick="setFilter('Covenant')">Covenant</div>
+    <div class="sub-tab"       id="t-praise"    onclick="setFilter('Praise')">Praise</div>
+  </div>
+
+  <div class="card-wrap">
+    <div id="capture-area">
+      <div id="loc-pill">Jerusalem</div>
+      <div id="heb-watermark">HaKodesh</div>
+      <div class="deco-line"></div>
+      <div class="verse-text" id="v-text">"Pray for the peace of Jerusalem."</div>
+      <div class="verse-ref" id="v-ref">Psalm 122:6</div>
+      <div class="deco-line-bot"></div>
+      <div id="bg-loc"></div>
+      <div class="brand-card">HaKodesh · The Holy · © 2026 WJSACLH</div>
+    </div>
+  </div>
+
+  <div class="app-controls">
+    <button class="btn-share-big" onclick="launchPost()">🚀 Share to Instagram</button>
+    <div class="btn-row">
+      <button class="btn-outline-app" onclick="nextBg()">🗺️ Next Location</button>
+      <button class="btn-outline-app" onclick="nextVerse()">📖 Next Verse</button>
+    </div>
+    <button class="btn-surprise" onclick="randomCombo()">✨ Surprise Me!</button>
+    <div id="app-counter"></div>
+    <div id="app-status"></div>
+  </div>
+  <div class="app-copy">© 2026 WJSACLH · HaKodesh — The Holy · Built with Purpose · Zero Ads</div>
+</div>
+
+<!-- ════════════════════════════════════
+     SETTINGS SCREEN
+════════════════════════════════════ -->
+<div class="screen" id="screen-settings">
+  <div class="settings-header">⚙ Settings</div>
+
+  <div class="settings-card">
+    <h3>📋 Owner PIN Ledger</h3>
+    <p>View the last 10 access PINs issued to local buyers on this device.</p>
+    <button class="btn-settings" onclick="toggleLedger()">View Issued PINs</button>
+    <div class="pin-ledger" id="pin-ledger"></div>
+  </div>
+
+  <div class="settings-card">
+    <h3>📖 About HaKodesh — The Holy</h3>
+    <p>Holy Land Scripture — Bible verses over sacred Israel backgrounds. Share the Word globally on Instagram with one tap.</p>
+    <p style="color:rgba(201,168,76,0.6); font-size:12px; margin:0;">© 2026 WJSACLH · All Rights Reserved · Built with Purpose</p>
+  </div>
+
+  <div class="settings-card">
+    <h3>🔒 Sign Out</h3>
+    <p>Clears your session on this device. You will need your PIN to re-enter.</p>
+    <button class="btn-settings btn-danger" onclick="signOut()">Sign Out of This Device</button>
+  </div>
+
+  <button class="btn-settings" style="margin-top:10px;" onclick="backToApp()">← Back to App</button>
+</div>
+
+<!-- ════════════════════════════════════
+     MODALS
+════════════════════════════════════ -->
+<!-- QR Modal -->
+<div class="modal-overlay" id="qr-modal">
+  <div class="modal-box">
+    <div class="modal-title">Scan & Pay</div>
+    <div class="modal-sub">₹49 · ONE TIME · LIFETIME ACCESS</div>
+    <div class="qr-wrap" id="qr-wrap"
+      oncontextmenu="return false"
+      ondragstart="return false">
+      <!-- BASE64 QR PLACEHOLDER — replace src with your actual base64 QR -->
+      <div class="qr-placeholder">
+        📱<br><br>
+        Paste your UPI QR image<br>here as base64<br><br>
+        <small>Replace this div with:<br>&lt;img src="data:image/png;base64,..."&gt;</small>
+      </div>
+    </div>
+    <div style="font-size:11px; color:#7A5015; text-align:center; margin-bottom:4px;">After payment, tap below</div>
+    <button class="btn-paid" id="btn-paid" onclick="generatePin()">✦ I have paid — Show my PIN ✦</button>
+    <button class="btn-close-modal" onclick="closeQR()">✕ Close</button>
+  </div>
+</div>
+
+<!-- PIN Reveal Modal -->
+<div class="modal-overlay" id="pin-reveal-modal">
+  <div class="pin-reveal-box">
+    <div class="pin-reveal-title">🕊️ Your Access PIN</div>
+    <div class="pin-reveal-num" id="reveal-num">000000</div>
+    <div class="pin-reveal-note">Screenshot and save this PIN.<br>You will need it each time you open הַקֹּדֶשׁ.<br>This PIN is unique to your payment.</div>
+    <button class="btn-pin-ok" onclick="closePinReveal()">✓ I have saved my PIN</button>
+  </div>
+</div>
+
+<!-- AI Coach -->
+<button id="coach-fab" onclick="toggleCoach()">🕊️</button>
+<div id="coach-panel">
+  <div class="coach-header">
+    <div class="coach-title">🕊️ Holy Land Guide</div>
+    <button class="coach-close" onclick="toggleCoach()">✕</button>
+  </div>
+  <div class="coach-msgs" id="coach-msgs">
+    <div class="msg-bubble msg-coach">Shalom! I am your guide through Scripture and the Holy Land. Ask me about any verse, location, or the meaning behind these sacred words. 🕊️</div>
+  </div>
+  <div class="coach-input-row">
+    <input class="coach-input" id="coach-input" placeholder="Ask about Scripture or Israel…" onkeydown="if(event.key==='Enter')sendCoach()">
+    <button class="coach-send" onclick="sendCoach()">➤</button>
+  </div>
+  <div class="coach-brand">© 2026 WJSACLH · HaKodesh — The Holy</div>
+</div>
+
+<div id="toast">📋 Caption & Hashtags Copied!</div>
+
+<script>
+// ══════════════════════════════════════════════════════════════
+//  הַקֹּדֶשׁ — HA-KODESH · THE HOLY
+//  Holy Land Vista · Scripture over Sacred Israel
+//  © 2026 WJSACLH · Master Payment Standard Applied
+// ══════════════════════════════════════════════════════════════
+
+// ── PINS ──
+const VALID_PINS = ['1234']; // owner test pin — add global pin before launch
+const TOOL_NAME = 'HaKodesh';
+
+// ── SCREEN MANAGER ──
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.getElementById(id).scrollTop = 0;
+}
+
+// ── TOGGLE GLOBAL / LOCAL ──
+let planMode = 'global';
+function setToggle(mode) {
+  planMode = mode;
+  document.querySelectorAll('.tog-btn').forEach((b, i) => {
+    b.classList.toggle('active', (i === 0 && mode === 'global') || (i === 1 && mode === 'local'));
+  });
+  document.getElementById('price-display').innerText = mode === 'global' ? '$2.99' : '₹49';
+}
+
+function handlePay() {
+  if (planMode === 'global') {
+    window.open('https://wjsaclhstudio.gumroad.com/l/hakodesh', '_blank');
+  } else {
+    document.getElementById('qr-modal').classList.add('show');
+    // Show "I have paid" button after 5 seconds
+    setTimeout(() => { document.getElementById('btn-paid').style.display = 'block'; }, 5000);
+  }
+}
+
+function closeQR() {
+  document.getElementById('qr-modal').classList.remove('show');
+  document.getElementById('btn-paid').style.display = 'none';
+}
+
+// ── PIN GENERATION (local buyer) ──
+function generatePin() {
+  const arr = new Uint32Array(1);
+  window.crypto.getRandomValues(arr);
+  const pin = String(arr[0] % 900000 + 100000);
+
+  // Store in ledger
+  const stored = JSON.parse(localStorage.getItem('yahweh_issued_pins') || '[]');
+  stored.unshift({ pin, issued: new Date().toLocaleString(), plan: 'Local ₹49', price: '₹49', tool: TOOL_NAME });
+  if (stored.length > 10) stored.pop();
+  localStorage.setItem('yahweh_issued_pins', JSON.stringify(stored));
+
+  closeQR();
+  document.getElementById('reveal-num').innerText = pin;
+  document.getElementById('pin-reveal-modal').classList.add('show');
+}
+
+function closePinReveal() {
+  document.getElementById('pin-reveal-modal').classList.remove('show');
+}
+
+// ── KEYPAD ──
+let pinEntry = '';
+function keyTap(k) {
+  document.getElementById('pay-error').innerText = '';
+  if (k === 'clear') { pinEntry = ''; }
+  else if (k === 'back') { pinEntry = pinEntry.slice(0, -1); }
+  else if (pinEntry.length < 4) { pinEntry += k; }
+  updateDots();
+  if (pinEntry.length === 4) setTimeout(checkPin, 120);
+}
+
+function updateDots() {
+  for (let i = 0; i < 4; i++) {
+    document.getElementById('d' + i).classList.toggle('filled', i < pinEntry.length);
+  }
+}
+
+function checkPin() {
+  // Check master pin + any local issued pins
+  const issued = JSON.parse(localStorage.getItem('yahweh_issued_pins') || '[]').map(p => p.pin);
+  const allValid = [...VALID_PINS, ...issued];
+  if (allValid.includes(pinEntry)) {
+    unlockApp();
+  } else {
+    document.getElementById('pay-error').innerText = 'Incorrect PIN. Try again.';
+    pinEntry = ''; updateDots();
+  }
+}
+
+function unlockApp() {
+  showScreen('screen-app');
+  document.getElementById('coach-fab').classList.add('show');
+  vIdx = getNextVerse(); bIdx = 0;
+  update();
+}
+
+function signOut() {
+  document.getElementById('coach-fab').classList.remove('show');
+  document.getElementById('coach-panel').classList.remove('show');
+  pinEntry = ''; updateDots();
+  showScreen('screen-pay');
+}
+
+// ── SETTINGS ──
+function showSettings() { showScreen('screen-settings'); }
+function backToApp() { showScreen('screen-app'); }
+
+function toggleLedger() {
+  const ledger = document.getElementById('pin-ledger');
+  ledger.classList.toggle('show');
+  if (ledger.classList.contains('show')) renderLedger();
+}
+
+function renderLedger() {
+  const pins = JSON.parse(localStorage.getItem('yahweh_issued_pins') || '[]');
+  const ledger = document.getElementById('pin-ledger');
+  if (!pins.length) { ledger.innerHTML = '<div class="ledger-row">No PINs issued yet on this device.</div>'; return; }
+  ledger.innerHTML = pins.map(p =>
+    `<div class="ledger-row">
+      <span class="ledger-pin">${p.pin}</span>
+      <span>${p.plan}</span>
+      <span style="font-size:10px;opacity:0.6">${p.issued}</span>
+    </div>`
+  ).join('');
+}
+
+// ══════════════════════════════════════════════
+//  VERSES
+// ══════════════════════════════════════════════
+const allVerses = [
+// ZION
+{t:"Pray for the peace of Jerusalem: they shall prosper that love thee.", r:"Psalm 122:6", cat:"Zion", ref:"A prayer woven into eternity — Jerusalem rests in God's heart.", tags:"#psalm1226 #jerusalem #prayforpeace"},
+{t:"Great is the LORD, and greatly to be praised in the city of our God.", r:"Psalm 48:1", cat:"Zion", ref:"Jerusalem is not just geography — it is theology.", tags:"#psalm481 #zion #cityofgod"},
+{t:"For out of Zion shall go forth the law, and the word of the LORD from Jerusalem.", r:"Isaiah 2:3", cat:"Zion", ref:"Every true word traces its origin back to the Holy City.", tags:"#isaiah23 #zion #wordofgod"},
+{t:"Glorious things are spoken of thee, O city of God.", r:"Psalm 87:3", cat:"Zion", ref:"What God says about Jerusalem outweighs everything the world says.", tags:"#psalm873 #cityofgod #glorious"},
+{t:"As the mountains are round about Jerusalem, so the LORD is round about his people.", r:"Psalm 125:2", cat:"Zion", ref:"God encircles His people the way the hills hold Jerusalem.", tags:"#psalm1252 #surrounded #protection"},
+{t:"I was glad when they said unto me, let us go into the house of the LORD.", r:"Psalm 122:1", cat:"Zion", ref:"Worship is always an invitation worth accepting.", tags:"#psalm1221 #houseofthelord #worship"},
+{t:"The LORD shall bless thee out of Zion: and thou shalt see the good of Jerusalem.", r:"Psalm 128:5", cat:"Zion", ref:"Zion is the source from which every blessing flows.", tags:"#psalm1285 #blessed #zion"},
+{t:"For Zion's sake will I not hold my peace, and for Jerusalem's sake I will not rest.", r:"Isaiah 62:1", cat:"Zion", ref:"God is relentlessly for His holy city — and for you.", tags:"#isaiah621 #zion #godspeaks"},
+{t:"Beautiful in its loftiness, the joy of the whole earth, is Mount Zion.", r:"Psalm 48:2", cat:"Zion", ref:"Zion is the mountain that holds the joy of all creation.", tags:"#psalm482 #mountzion #joy"},
+{t:"Yet have I set my king upon my holy hill of Zion.", r:"Psalm 2:6", cat:"Zion", ref:"Heaven's King is enthroned on Zion's eternal hill.", tags:"#psalm26 #king #holyhill"},
+{t:"The LORD loveth the gates of Zion more than all the dwellings of Jacob.", r:"Psalm 87:2", cat:"Zion", ref:"God's greatest affection rests on the City of His Name.", tags:"#psalm872 #gatesofzion #hislove"},
+{t:"I will lift up mine eyes unto the hills, from whence cometh my help.", r:"Psalm 121:1", cat:"Zion", ref:"The hills of the Holy Land point the eye — and the heart — upward.", tags:"#psalm1211 #liftmyeyes #myhelp"},
+// COVENANT
+{t:"For I know the plans I have for you — plans to prosper you and not to harm you.", r:"Jeremiah 29:11", cat:"Covenant", ref:"Even in exile, God's covenant future held firm.", tags:"#jeremiah2911 #godsplan #hope"},
+{t:"The LORD bless thee, and keep thee: the LORD make his face shine upon thee.", r:"Numbers 6:24-25", cat:"Covenant", ref:"Spoken first on holy ground — this blessing still stands.", tags:"#numbers624 #aaronicblessing #blessed"},
+{t:"For you are a people holy to the LORD your God. He has chosen you as his treasured possession.", r:"Deuteronomy 7:6", cat:"Covenant", ref:"Chosen not for merit but for love — that is covenant.", tags:"#deut76 #chosen #treasured"},
+{t:"I will be their God, and they shall be my people.", r:"Jeremiah 31:33", cat:"Covenant", ref:"The new covenant — written on hearts, not stone.", tags:"#jeremiah3133 #newcovenant #hispeople"},
+{t:"Know therefore that the LORD your God is God, the faithful God who keeps covenant.", r:"Deuteronomy 7:9", cat:"Covenant", ref:"His covenant is not a contract — it is an unbreakable love.", tags:"#deut79 #faithful #covenant"},
+{t:"Thus saith the LORD; I am returned unto Zion, and will dwell in the midst of Jerusalem.", r:"Zechariah 8:3", cat:"Covenant", ref:"God's return to His city is the fulfilment of ancient promise.", tags:"#zechariah83 #returned #dwelling"},
+{t:"The grass withereth, the flower fadeth: but the word of our God shall stand for ever.", r:"Isaiah 40:8", cat:"Covenant", ref:"Empires fall. His Word does not move.", tags:"#isaiah408 #hisword #eternal"},
+{t:"Heaven and earth shall pass away, but my words shall not pass away.", r:"Matthew 24:35", cat:"Covenant", ref:"The most durable thing in existence is what God has spoken.", tags:"#matthew2435 #hisword #neverpass"},
+{t:"He remembered his covenant for ever, the word which he commanded to a thousand generations.", r:"Psalm 105:8", cat:"Covenant", ref:"A thousand generations — He has not forgotten one promise.", tags:"#psalm1058 #covenant #remembered"},
+{t:"I will gather you from all the nations and bring you back into your own land.", r:"Ezekiel 36:24", cat:"Covenant", ref:"God's restoration promise spans the whole earth.", tags:"#ezekiel3624 #gathered #restored"},
+// PRAISE
+{t:"Bless the LORD, O my soul: and all that is within me, bless his holy name.", r:"Psalm 103:1", cat:"Praise", ref:"Total surrender to praise — soul and strength alike.", tags:"#psalm1031 #blesstheLord #worship"},
+{t:"Enter his gates with thanksgiving and his courts with praise.", r:"Psalm 100:4", cat:"Praise", ref:"Thanksgiving is the key that opens the gates of God's presence.", tags:"#psalm1004 #thanksgiving #praise"},
+{t:"Praise him for his acts of power; praise him for his surpassing greatness.", r:"Psalm 150:2", cat:"Praise", ref:"His power and His greatness each deserve their own song.", tags:"#psalm1502 #praise #greatness"},
+{t:"O sing unto the LORD a new song: for he hath done marvellous things.", r:"Psalm 98:1", cat:"Praise", ref:"Every day His mercies are new — so should be our song.", tags:"#psalm981 #newsong #marvellous"},
+{t:"The heavens declare the glory of God; the skies proclaim the work of his hands.", r:"Psalm 19:1", cat:"Praise", ref:"Creation preaches — every sunrise is a sermon on His glory.", tags:"#psalm191 #glory #creation"},
+{t:"Shout for joy to the LORD, all the earth. Worship the LORD with gladness.", r:"Psalm 100:1-2", cat:"Praise", ref:"Joy is not optional in worship — it is the invitation.", tags:"#psalm1001 #joy #worship"},
+{t:"I will exalt you, my God the King; I will praise your name for ever and ever.", r:"Psalm 145:1", cat:"Praise", ref:"A lifetime of praise that spills into eternity.", tags:"#psalm1451 #exalt #foreverandever"},
+{t:"From the rising of the sun unto the going down of the same the LORD's name is to be praised.", r:"Psalm 113:3", cat:"Praise", ref:"Praise has no off-season — sunrise to sunset, He is worthy.", tags:"#psalm1133 #sunrise #praised"},
+{t:"Give unto the LORD the glory due unto his name; worship the LORD in the beauty of holiness.", r:"Psalm 29:2", cat:"Praise", ref:"Holiness and beauty belong together in the courts of God.", tags:"#psalm292 #glory #holiness"},
+{t:"Sing to the LORD, for he has done glorious things; let this be known to all the world.", r:"Isaiah 12:5", cat:"Praise", ref:"What He has done is too glorious to keep silent about.", tags:"#isaiah125 #sing #glorious"},
+];
+
+const bgData = [
+  // All URLs verified landscape-only — no people, no hands
+  {url:"https://images.unsplash.com/photo-1548013146-72479768bada?w=900&q=88", loc:"Jerusalem · Old City"},
+  {url:"https://images.unsplash.com/photo-1539768942893-daf53e448371?w=900&q=88", loc:"Jerusalem · Golden Hour"},
+  {url:"https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?w=900&q=88", loc:"Jerusalem · Dawn"},
+  {url:"https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=900&q=88", loc:"Jerusalem · Rocky Hills"},
+  {url:"https://images.unsplash.com/photo-1504701954957-2010ec3bcec1?w=900&q=88", loc:"Sea of Galilee · Sunrise"},
+  {url:"https://images.unsplash.com/photo-1505118380757-91f5f5632de0?w=900&q=88", loc:"Galilee · Still Waters"},
+  {url:"https://images.unsplash.com/photo-1559825481-12a05cc00344?w=900&q=88", loc:"Galilee · Shore"},
+  {url:"https://images.unsplash.com/photo-1509440159596-0249088772ff?w=900&q=88", loc:"Negev · Desert Dunes"},
+  {url:"https://images.unsplash.com/photo-1518623489648-a173ef7824f3?w=900&q=88", loc:"Negev · Canyon"},
+  {url:"https://images.unsplash.com/photo-1542401886-65d6c61db217?w=900&q=88", loc:"Negev · Wilderness"},
+  {url:"https://images.unsplash.com/photo-1530653090232-a25bf37ea5d9?w=900&q=88", loc:"Dead Sea · Reflections"},
+  {url:"https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=900&q=88", loc:"Dead Sea · Sunrise"},
+  {url:"https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=900&q=88", loc:"Galilee Hills · Green"},
+  {url:"https://images.unsplash.com/photo-1501854140801-50d01698950b?w=900&q=88", loc:"Galilee · Valley"},
+  {url:"https://images.unsplash.com/photo-1448375240586-882707db888b?w=900&q=88", loc:"Galilee · Olive Groves"},
+  {url:"https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=900&q=88", loc:"Masada · Desert Sky"},
+  {url:"https://images.unsplash.com/photo-1533105079780-92b9be482077?w=900&q=88", loc:"Jaffa · Golden Coast"},
+  {url:"https://images.unsplash.com/photo-1519681393784-d120267933ba?w=900&q=88", loc:"Holy Land · Mountain Sky"},
+  {url:"https://images.unsplash.com/photo-1506929562872-bb421503ef21?w=900&q=88", loc:"Mediterranean · Sunset"},
+  {url:"https://images.unsplash.com/photo-1476673160081-cf065607f449?w=900&q=88", loc:"Mount of Olives · Sunrise"},
+  {url:"https://images.unsplash.com/photo-1500673922987-e212871fec22?w=900&q=88", loc:"Holy Land · Dawn Light"},
+  {url:"https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=900&q=88", loc:"Desert · Dramatic Sky"},
+  {url:"https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=900&q=88", loc:"Jordan Valley · Sunrise"},
+];
+
+// ── State ──
+const usedV = new Set();
+let vIdx = 0, bIdx = 0, activeFilter = 'All';
+let filteredVerses = [...allVerses];
+
+function setFilter(f) {
+  activeFilter = f;
+  filteredVerses = f === 'All' ? [...allVerses] : allVerses.filter(v => v.cat === f);
+  usedV.clear();
+  ['All','Zion','Covenant','Praise'].forEach(k => {
+    const el = document.getElementById('t-' + k.toLowerCase());
+    if (el) el.classList.toggle('active', k === f);
+  });
+  vIdx = getNextVerse();
+  update();
+}
+
+function getNextVerse() {
+  if (usedV.size >= filteredVerses.length) usedV.clear();
+  let idx;
+  do { idx = Math.floor(Math.random() * filteredVerses.length); } while (usedV.has(idx));
+  usedV.add(idx);
+  return idx;
+}
+
+function update() {
+  const v = filteredVerses[vIdx];
+  const bg = bgData[bIdx];
+  document.getElementById('v-text').innerText = `"${v.t}"`;
+  document.getElementById('v-ref').innerText = v.r;
+  document.getElementById('loc-pill').innerText = bg.loc;
+  document.getElementById('bg-loc').innerText = bg.loc;
+  document.getElementById('capture-area').style.backgroundImage = `url('${bg.url}')`;
+  document.getElementById('app-counter').innerText =
+    `${v.cat}  ·  ${vIdx + 1}/${filteredVerses.length}  ·  ${bg.loc}`;
+}
+
+function nextVerse() { vIdx = getNextVerse(); update(); }
+function nextBg()    { bIdx = (bIdx + 1) % bgData.length; update(); }
+function randomCombo() { vIdx = getNextVerse(); bIdx = Math.floor(Math.random() * bgData.length); update(); }
+
+// ── SHARE / INSTAGRAM ──
+function showToast() {
+  const t = document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+async function copyCaption() {
+  const v = filteredVerses[vIdx];
+  const bg = bgData[bIdx];
+  const caption =
+    `"${v.t}" — ${v.r}\n\n` +
+    `✨ ${v.ref}\n\n` +
+    `📍 ${bg.loc} · Holy Land\n\n` +
+    `${v.tags} #hakodesh #theholy #holylandvista #israel #zion ` +
+    `#scripture #bibleverses #godsword #faith #christianreels #morningprayer #biblequotes`;
+  if (navigator.clipboard?.writeText) {
+    try { await navigator.clipboard.writeText(caption); return true; } catch (_) {}
+  }
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = caption;
+    ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;';
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    const ok = document.execCommand('copy');
+    document.body.removeChild(ta); return ok;
+  } catch (_) { return false; }
+}
+
+async function launchPost() {
+  const status = document.getElementById('app-status');
+  status.innerText = '⏳ Preparing…';
+  const copied = await copyCaption();
+  if (copied) showToast();
+  status.innerText = '🎨 Rendering image…';
+  try {
+    const canvas = await html2canvas(document.getElementById('capture-area'), {
+      useCORS: true, allowTaint: true, scale: 2, logging: false, backgroundColor: null
+    });
+    canvas.toBlob(async (blob) => {
+      if (!blob) { status.innerText = '❌ Render failed. Screenshot it instead.'; return; }
+      const file = new File([blob], 'HaKodesh.png', { type: 'image/png' });
+      if (navigator.share && navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({ files: [file] });
+          status.innerText = '✅ Shared! Paste caption in Instagram.';
+        } catch (e) {
+          status.innerText = copied ? '💛 Caption ready — open Instagram!' : '💛 Open Instagram manually.';
+        }
+      } else {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a'); a.href = url;
+        a.download = 'HaKodesh_HolyLand.png'; a.click();
+        URL.revokeObjectURL(url);
+        status.innerText = '📥 Saved! Open Instagram and paste caption.';
+      }
+    }, 'image/png');
+  } catch (err) {
+    status.innerText = '📸 Screenshot it — caption is already copied!';
+  }
+}
+
+// ── AI COACH ──
+let coachOpen = false;
+const coachFallbacks = [
+  "Shalom! Jerusalem has been the centre of God's redemptive story for over 3,000 years. Every stone echoes His faithfulness. 🕊️",
+  "The Psalms of Ascent (120–134) were sung by pilgrims walking up to Jerusalem. When you pray these verses, you walk the same ancient road. 🌿",
+  "The Dead Sea is 430 metres below sea level — the lowest point on earth. Yet even there, Scripture says He is present. No depth is beyond His reach. ✝️",
+  "The Sea of Galilee saw Jesus calm storms, walk on water, and call fishermen to eternal purpose. Still waters still speak. 🌊",
+];
+let fallbackIdx = 0;
+let coachHistory = [];
+
+function toggleCoach() {
+  coachOpen = !coachOpen;
+  document.getElementById('coach-panel').classList.toggle('show', coachOpen);
+}
+
+async function sendCoach() {
+  const input = document.getElementById('coach-input');
+  const msg = input.value.trim(); if (!msg) return;
+  input.value = '';
+  addCoachMsg(msg, 'user');
+  coachHistory.push({ role: 'user', content: msg });
+  const typing = addCoachMsg('…', 'coach');
+  try {
+    const sysPrompt = `You are a warm, knowledgeable Holy Land Scripture guide for HaKodesh (The Holy), a sacred verse card app. 
+Speak with pastoral warmth and deep reverence. Answer questions about Bible verses, Israel locations, covenant theology, and the meaning of Scripture. 
+Keep replies to 2-3 sentences. Always end with a relevant Scripture reference or a short blessing. © 2026 WJSACLH`;
+    const resp = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 200,
+        system: sysPrompt,
+        messages: coachHistory.slice(-10),
+      })
+    });
+    const data = await resp.json();
+    const reply = data.content?.[0]?.text || coachFallbacks[fallbackIdx++ % coachFallbacks.length];
+    coachHistory.push({ role: 'assistant', content: reply });
+    typing.innerText = reply;
+  } catch {
+    const reply = coachFallbacks[fallbackIdx++ % coachFallbacks.length];
+    coachHistory.push({ role: 'assistant', content: reply });
+    typing.innerText = reply;
+  }
+  const msgs = document.getElementById('coach-msgs');
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function addCoachMsg(text, role) {
+  const msgs = document.getElementById('coach-msgs');
+  const div = document.createElement('div');
+  div.className = 'msg-bubble msg-' + role;
+  div.innerText = text;
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+  return div;
+}
+
+// Start
+vIdx = getNextVerse();
+</script>
+</body>
+</html>
